@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-162701-FD56-SharpIncomparableEndpointCorrelation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f",
+      "source": {
+        "revision": "1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+        "path": "README.md",
+        "sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
+        "authors": [
+          "Benoît Vignali"
+        ],
+        "locator": "Section 6, Conjecture 4, page 5, inequality",
+        "prior_credit": "Vignali formulates the proposed bound after establishing the earlier conjecture of Swee Hong Chan and Igor Pak. Their earlier question allowed comparable endpoints."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?",
+          "title": "Sharp lower bound for incomparable first and last elements",
+          "value": "Determine how negative the endpoint correlation can be when the endpoints are incomparable."
+        },
+        "zh": {
+          "statement": "对任意有限偏序 $P$，若极小元 $x$ 与极大元 $y$ 不可比，是否总有 $r(P;x,y)\\ge 25/27$？",
+          "title": "不可比首尾元的最优下界",
+          "value": "确定不可比端点间负相关程度的极限。"
+        }
+      }
+    }
+  }
 }
