@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the two-element antichain the normalized ratio is one. A height-two order with six vertices and the designated missing edge gives the stated equality value.",
+      "clause": "main",
+      "conclusion": "The statement is a lower bound of twenty-five twenty-sevenths on the normalized ratio across all admissible finite orders, with no restriction on height, width or ordinal-sum structure.",
+      "definitions": "LinExt uses order-preserving bijections from the finite induced subtype to a finite initial segment. Every finite partial order has a linear extension and the empty order has exactly one, so the ratios on the stated endpoints have positive denominators. The normalized ratio is the ordinary extension-count ratio multiplied by one less than the order divided by the order.",
+      "dependencies": "The exact Lean target uses only finite-subtype linear extensions and real division; the archived author proof establishes only the weaker universal bound and cannot replace the open conjecture.",
+      "hypotheses": "Endpoints and Incomp encode all and only the conjecture hypotheses. The order is at least two because the endpoints are distinct.",
+      "nonvacuity": "The six-element equality example was directly enumerated: the order and deletion counts are forty, four, twelve and twelve, giving the normalized value twenty-five twenty-sevenths.",
+      "quantifiers": "An arbitrary finite induced subset is universally quantified together with each eligible incomparable minimal and maximal endpoint pair, allowing any ambient partial order.",
+      "scope_and_credit": "Benoit Vignali, fixed first edition, Section 6. The main weak bound and equality case are credited to the author and the underlying Chan and Pak question as specified in the introduction and Appendix A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15ddbf8c9696a40148491a354664e024ea478c1a7a2bfd62e5c18056bf2df195",
+  "repository": "lean4human/L4H-20261222-162701-FD56-SharpIncomparableEndpointCorrelation",
+  "reviewer_operation": "site-review-MhDUZmvOWYGufwxgXTmwXzztaTiKixcTydu0o8Ltxws",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source labels precisely this universal stronger inequality Conjecture 4 in Section 6. It quantifies incomparable minimal and maximal endpoints of all finite posets. The target uses the same normalized ratio and neither the author archive main inequality nor its equality criterion implies this stronger constant. All corresponding hypotheses, finite orders, counting functions, conclusion and boundary cases are present in the standalone Lean statement.",
+  "source_digest": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
+  "target_id": "proposition"
+}

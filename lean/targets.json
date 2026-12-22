@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f",
-      "source": {
-        "revision": "1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
-        "path": "README.md",
-        "sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
-        "authors": [
-          "Benoît Vignali"
-        ],
-        "locator": "Section 6, Conjecture 4, page 5, inequality",
-        "prior_credit": "Vignali formulates the proposed bound after establishing the earlier conjecture of Swee Hong Chan and Igor Pak. Their earlier question allowed comparable endpoints."
-      },
       "reading": {
         "en": {
           "statement": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?",
@@ -35,7 +23,43 @@
           "title": "不可比首尾元的最优下界",
           "value": "确定不可比端点间负相关程度的极限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+        "correspondence": {
+          "conclusion": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?",
+          "correspondence": "The two Finset erasures are induced deletions. Division uses real numbers. Every finite partial order has a linear extension, so both factors in the denominator are positive. Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+          "definitions": "LinExt uses bijections from the finite subset to the initial segment of natural numbers respecting strict order. numLE counts them via Nat.card. R uses the two endpoint deletions and their joint deletion. The function r multiplies R by (n−1)/n.",
+          "hypotheses": "Endpoints imposes distinctness and the extremal conditions. Incomp excludes both comparison directions on the selected elements.",
+          "reviewer": "site-review-MhDUZmvOWYGufwxgXTmwXzztaTiKixcTydu0o8Ltxws",
+          "scope": "Section 6, Conjecture 4, page 5, inequality in the pinned edition.",
+          "source_statement": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?"
+        },
+        "dependencies": "Definitions of finite orders and endpoint ratios on pages 1 and 2. The target assumes no correlation theorem. The computations preceding the conjecture are motivation only.",
+        "domains": "Let $e(S)$ count linear extensions of a finite poset $S$, with $e(\\varnothing)=1$. Let $n=|P|\\ge 2$ and let $x,y$ be distinct, respectively minimal and maximal in $P$. All deletions are induced orders. Put $R(P;x,y)=e(P)e(P-x-y)/(e(P-x)e(P-y))$ and $r(P;x,y)=(n-1)R(P;x,y)/n$. Suppress $x,y$ when fixed.",
+        "evidence": {
+          "audit_sha256": "b7a36299a64b5b4fff7712b6b592a4a8236f7540b1a452e05da5e2c832331270",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15ddbf8c9696a40148491a354664e024ea478c1a7a2bfd62e5c18056bf2df195"
+        },
+        "nonvacuity": "Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+        "preparer": "site-publication-1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+        "reviewer": "site-review-MhDUZmvOWYGufwxgXTmwXzztaTiKixcTydu0o8Ltxws",
+        "source_sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
+        "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f"
+      },
+      "source": {
+        "authors": [
+          "Benoît Vignali"
+        ],
+        "locator": "Section 6, Conjecture 4, page 5, inequality",
+        "path": "README.md",
+        "prior_credit": "Vignali formulates the proposed bound after establishing the earlier conjecture of Swee Hong Chan and Igor Pak. Their earlier question allowed comparable endpoints.",
+        "revision": "1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+        "sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b"
+      },
+      "state": "ready",
+      "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f"
     }
   }
 }

@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture 4.If x∈min (P ), y∈max (P )and x∥y , then n−1\nn R(P ;x,y )≥ 25\n27,",
+      "id": "main",
+      "lean_fragment": "∀ (α : Type) [DecidableEq α] [PartialOrder α]\n    (s : Finset α) (x y : α), Endpoints s x y → Incomp x y →\n    r s x y ≥ 25 / 27",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+  "reading": {
+    "en": {
+      "contribution": "The proposed universal lower bound agrees with an explicit family at its minimum.",
+      "credit": "Vignali formulates the proposed bound after establishing the earlier conjecture of Swee Hong Chan and Igor Pak. Their earlier question allowed comparable endpoints.",
+      "motivation": "Determine how negative the endpoint correlation can be when the endpoints are incomparable.",
+      "statement": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?",
+      "title": "Sharp lower bound for incomparable first and last elements"
+    },
+    "zh": {
+      "contribution": "猜想给出的普遍下界与一个具体偏序族的最小值相同。",
+      "credit": "Vignali 证明了 Swee Hong Chan 与 Igor Pak 提出的原下界之后，又提出了不可比情形的猜想。",
+      "motivation": "确定不可比端点间负相关程度的极限。",
+      "statement": "对任意有限偏序 $P$，若极小元 $x$ 与极大元 $y$ 不可比，是否总有 $r(P;x,y)\\ge 25/27$？",
+      "title": "不可比首尾元的最优下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-162701-FD56-SharpIncomparableEndpointCorrelation",
+  "review_scope": {
+    "boundary_cases": "Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+    "correspondence": {
+      "conclusion": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?",
+      "correspondence": "The two Finset erasures are induced deletions. Division uses real numbers. Every finite partial order has a linear extension, so both factors in the denominator are positive. Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+      "definitions": "LinExt uses bijections from the finite subset to the initial segment of natural numbers respecting strict order. numLE counts them via Nat.card. R uses the two endpoint deletions and their joint deletion. The function r multiplies R by (n−1)/n.",
+      "hypotheses": "Endpoints imposes distinctness and the extremal conditions. Incomp excludes both comparison directions on the selected elements.",
+      "reviewer": "site-review-MhDUZmvOWYGufwxgXTmwXzztaTiKixcTydu0o8Ltxws",
+      "scope": "Section 6, Conjecture 4, page 5, inequality in the pinned edition.",
+      "source_statement": "For every finite poset $P$ with incomparable minimal element $x$ and maximal element $y$, is $r(P;x,y)\\ge 25/27$?"
+    },
+    "dependencies": "Definitions of finite orders and endpoint ratios on pages 1 and 2. The target assumes no correlation theorem. The computations preceding the conjecture are motivation only.",
+    "domains": "Let $e(S)$ count linear extensions of a finite poset $S$, with $e(\\varnothing)=1$. Let $n=|P|\\ge 2$ and let $x,y$ be distinct, respectively minimal and maximal in $P$. All deletions are induced orders. Put $R(P;x,y)=e(P)e(P-x-y)/(e(P-x)e(P-y))$ and $r(P;x,y)=(n-1)R(P;x,y)/n$. Suppress $x,y$ when fixed.",
+    "nonvacuity": "Two incomparable elements give r=1. The six-element order with two middle antichains in the stated family gives equality.",
+    "preparer": "site-publication-1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+    "reviewer": "site-review-MhDUZmvOWYGufwxgXTmwXzztaTiKixcTydu0o8Ltxws",
+    "source_sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
+    "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Vignali"
+    ],
+    "locator": "Section 6, Conjecture 4, page 5, inequality",
+    "path": "README.md",
+    "prior_credit": "Vignali formulates the proposed bound after establishing the earlier conjecture of Swee Hong Chan and Igor Pak. Their earlier question allowed comparable endpoints.",
+    "revision": "1073f4f53e57e8a7bdea46acebc91c8b161b70b6",
+    "sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b"
+  },
+  "source_digest": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b",
+  "sources": {
+    "README.md": {
+      "sha256": "2e25c8fa05decf9cb42c2698463b7026f00fa825100afddf334b10859672995b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Data.Fintype.EquivFin\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Finset.Lattice.Union\nimport Mathlib.Logic.Relation\n\nvariable {α : Type} [PartialOrder α]\n\ndef LinExt (s : Finset α) : Type :=\n  {g : s ≃ Fin s.card // ∀ i j : s, (i : α) < (j : α) → g i < g j}\n\nnoncomputable def numLE (s : Finset α) : ℕ := Nat.card (LinExt s)\n\ndef Endpoints (s : Finset α) (x y : α) : Prop :=\n  x ∈ s ∧ y ∈ s ∧ x ≠ y ∧\n  (∀ z ∈ s, ¬ z < x) ∧ (∀ z ∈ s, ¬ y < z)\n\ndef Incomp (x y : α) : Prop := ¬ x ≤ y ∧ ¬ y ≤ x\n\nvariable [DecidableEq α]\n\ndef sQ (s : Finset α) (x y : α) : Finset α := (s.erase x).erase y\n\nnoncomputable def R (s : Finset α) (x y : α) : ℝ :=\n  ((numLE s : ℝ) * numLE (sQ s x y)) /\n    ((numLE (s.erase x) : ℝ) * numLE (s.erase y))\n\nnoncomputable def r (s : Finset α) (x y : α) : ℝ :=\n  ((s.card : ℝ) - 1) / (s.card : ℝ) * R s x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) [DecidableEq α] [PartialOrder α]\n    (s : Finset α) (x y : α), Endpoints s x y → Incomp x y →\n    r s x y ≥ 25 / 27\n",
+    "state": "preparing",
+    "target_digest": "a03c60c3aa58213db00be6c7cbf14d136fceab9153c09a15d631aff7d5fe484f"
+  },
+  "target_id": "proposition"
+}
